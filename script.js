@@ -252,6 +252,46 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+function renderBookedList() {
+    const bookedListEl = document.getElementById("booked-list");
+    if (!bookedListEl) return;
+
+    const bookings = getBookings();
+    if (bookings.length === 0) {
+        bookedListEl.innerHTML = `
+            <div class="empty-booking">
+                Chưa có lịch hẹn nào được đặt. Hãy là khách đầu tiên giữ chỗ đón Tết nhé!
+            </div>
+        `;
+        return;
+    }
+
+    bookedListEl.innerHTML = bookings.map((item, index) => `
+        <div class="booked-item">
+            <div class="booked-item-top">
+                <span class="booked-time">⏰ ${escapeHtml(item.datetime)}</span>
+                <span class="booked-badge">#${bookings.length - index} • Đã đặt</span>
+            </div>
+            <div class="booked-item-info">
+                <span><strong>Khách:</strong> ${escapeHtml(item.name)}</span>
+                <span>• <strong>SĐT:</strong> ${escapeHtml(item.phone)}</span>
+                <span>• <strong>Mẫu:</strong> ${escapeHtml(item.sample)}</span>
+            </div>
+            ${item.customFile ? `<div class="booked-note">📷 Ảnh mẫu: ${escapeHtml(item.customFile)}</div>` : ""}
+            ${item.note ? `<div class="booked-note">📝 Ghi chú: ${escapeHtml(item.note)}</div>` : ""}
+        </div>
+    `).join("");
+}
+
+function escapeHtml(text) {
+    return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
 // Tự động chèn Footer dùng chung cho tất cả các trang
 document.addEventListener("DOMContentLoaded", () => {
     if (!document.querySelector(".site-footer")) {
