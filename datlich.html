@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch Hẹn - Miss.Nails</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div id="petals-container"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper" title="Về trang chủ">
+                <img src="logo.png" alt="Miss.Nails" class="nav-logo">
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="banggia.html" class="nav-link active">Bảng giá</a>
+                <a href="maunail.html" class="nav-link">Bảng mẫu Tết</a>
+                <a href="datlich.html" class="nav-link active">Lịch hẹn</a>
+            </nav>
+            <div class="nav-right">
+                <a href="index.html" class="back-home-btn">← Quay lại Trang chủ</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="banner-title">
+            <span class="tet-badge">🧧 ĐẶT LỊCH NHANH 🧧</span>
+            <h1>ĐẶT LỊCH LÀM NAIL TẾT</h1>
+            <p>Chưa chọn được mẫu? <a href="maunail.html" class="inline-link">Xem lại Bảng mẫu Tết tại đây →</a></p>
+        </div>
+
+        <form id="booking-form" class="booking-card">
+            <div class="form-section">
+                <h3>🌸 1. Mẫu Nail đã chọn</h3>
+                <div class="input-group">
+                    <label for="selected-sample-select">Chọn từ danh sách mẫu Tết</label>
+                    <select id="selected-sample-select" name="nail_sample">
+                        <option value="Đỏ Nhung Đính Đá">Đỏ Nhung Đính Đá (250.000đ)</option>
+                        <option value="Hoa Mai Vàng Nhũ">Hoa Mai Vàng Nhũ (220.000đ)</option>
+                        <option value="Mắt Mèo Kim Sa">Mắt Mèo Kim Sa (200.000đ)</option>
+                        <option value="Ombre Đỏ Dát Vàng">Ombre Đỏ Dát Vàng (280.000đ)</option>
+                        <option value="Tự tải mẫu riêng">Dùng mẫu ảnh tự tải lên bên dưới</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📷 2. Hoặc tải lên ảnh mẫu của riêng bạn</h3>
+                <div class="upload-box">
+                    <input type="file" id="custom-nail-upload" accept="image/*">
+                    <label for="custom-nail-upload" class="upload-label">📁 Chọn ảnh từ máy</label>
+                    <div id="image-preview-container" class="hidden">
+                        <img id="image-preview" src="" alt="Xem trước ảnh mẫu">
+                        <button type="button" id="remove-img-btn">Xóa ảnh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📝 3. Thông tin khách hàng & Khung giờ</h3>
+                <div class="input-group">
+                    <label for="customer-name">Họ và tên *</label>
+                    <input type="text" id="customer-name" placeholder="Nhập họ tên của bạn..." required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="customer-phone">Số điện thoại / Zalo *</label>
+                        <input type="tel" id="customer-phone" placeholder="0909xxxxxx" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="booking-date">Ngày & Giờ hẹn *</label>
+                        <input type="datetime-local" id="booking-date" required>
+                    </div>
+                </div>
+
+                <!-- Thông báo cảnh báo trùng giờ -->
+                <div id="conflict-alert" class="alert-box hidden"></div>
+
+                <div class="input-group">
+                    <label for="customer-note">Ghi chú thêm</label>
+                    <textarea id="customer-note" rows="3" placeholder="Ví dụ: Tháo móng cũ, đắp gel..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🧧 XÁC NHẬN ĐẶT LỊCH 🧧</button>
+        </form>
+
+        <!-- Danh sách đã đặt lịch -->
+        <section class="booked-list-section">
+            <div class="booked-header">
+                <h3>📋 Danh Sách Đã Đặt Lịch</h3>
+                <button type="button" id="clear-bookings-btn" class="clear-btn">Xoá lịch mẫu</button>
+            </div>
+            <p class="booked-note">Các khung giờ đã có khách đặt bên dưới sẽ được hệ thống tự động kiểm tra để tránh trùng giờ.</p>
+            <div id="booked-list" class="booked-list"></div>
+        </section>
+    </main>
+
+    <!-- Modal xoay vòng & tích xanh -->
+    <div id="status-modal" class="modal hidden">
+        <div class="modal-content">
+            <div id="loading-spinner" class="spinner"></div>
+            <div id="success-checkmark" class="checkmark-wrapper hidden">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <h2>Đặt Lịch Thành Công!</h2>
+                <p id="success-detail">Miss.Nails đã ghi nhận lịch hẹn và gửi thông báo về mail của tiệm!</p>
+                <button type="button" id="close-modal-btn" class="close-btn">Đóng thông báo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
