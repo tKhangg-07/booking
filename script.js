@@ -260,7 +260,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="footer-container">
                 <div class="footer-col footer-brand">
                     <a href="index.html" class="footer-logo-link" title="Về trang chủ Miss.Nails">
-                        <img src="logo.png" alt="Miss.Nails" class="footer-logo">
+                        <img src="avatar.png" alt="Miss.Nails" class="footer-logo">
                     </a>
                     <p class="footer-tagline">Tiệm nail thiết kế mùa Tết - Rạng rỡ đôi tay, đón xuân như ý.</p>
                     <p class="footer-copy">COPYRIGHT © 2026 - MISS.NAILS</p>
